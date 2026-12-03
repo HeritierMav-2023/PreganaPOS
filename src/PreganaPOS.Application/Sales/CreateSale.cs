@@ -74,5 +74,43 @@ public sealed class CreateSaleService(
 
         return new SaleDto(sale.Id, sale.SaleNumber, sale.Date, sale.CustomerId, sale.TotalAmount, sale.PaymentMethod, sale.Status, sale.Items);
     }
+
+    public async Task<SaleDto> ExecuteAsync(CreateSaleCommand command, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        cancellationToken.ThrowIfCancellationRequested();
+        if (command.Items is null || command.Items.Count == 0)
+        {
+            throw new InvalidOperationException("Une vente doit contenir au moins un article.");
+        }
+
+        if (command.CustomerId.HasValue && await customers.GetByIdAsync(command.CustomerId.Value, cancellationToken) is null)
+        {
+            throw new InvalidOperationException("Le client est introuvable.");
+        }
+
+        var productList = new List<Product>();
+        foreach (var item in command.Items)
+        {
+            var product = await products.GetByIdAsync(item.ProductId, cancellationToken)
+                ?? throw new InvalidOperationException($"Le produit {item.ProductId} est introuvable.");
+            productList.Add(product);
+        }
+
+        var productsById = productList.ToDictionary(product => product.Id);
+        var sale = new Sale(await sales.NextIdAsync(cancellationToken), $"V-{DateTime.UtcNow:yyyyMMddHHmmssfff}", DateTime.UtcNow, command.CustomerId, command.PaymentMethod);
+        foreach (var item in command.Items)
+        {
+            sale.AddItem(productsById[item.ProductId], item.Quantity, item.Discount);
+        }
+
+        await unitOfWork.ExecuteAsync(async token =>
+        {
+            sale.Validate(productsById.Values);
+            await sales.AddAsync(sale, token);
+        }, cancellationToken);
+
+        return new SaleDto(sale.Id, sale.SaleNumber, sale.Date, sale.CustomerId, sale.TotalAmount, sale.PaymentMethod, sale.Status, sale.Items);
+    }
 }
 #endregion

@@ -6,12 +6,17 @@ public sealed class SaleItem
 {
     #region Propriétes
 
-    public int ProductId { get; }
-    public string ProductName { get; }
-    public int Quantity { get; }
-    public decimal UnitPrice { get; }
-    public decimal Discount { get; }
+    public int ProductId { get; private set; }
+    public string ProductName { get; private set; }
+    public int Quantity { get; private set; }
+    public decimal UnitPrice { get; private set; }
+    public decimal Discount { get; private set; }
     public decimal Total => Quantity * UnitPrice - Discount;
+
+    private SaleItem()
+    {
+        ProductName = string.Empty;
+    }
 
     #endregion
 

@@ -9,10 +9,15 @@ public sealed class Category
 
     private readonly List<Product> products = []; // collection de produits associé
 
-    public int Id { get; }
+    public int Id { get; private set; }
     public string Name { get; private set; }
     public string? Description { get; private set; }
     public IReadOnlyCollection<Product> Products => products.AsReadOnly();
+
+    private Category()
+    {
+        Name = string.Empty;
+    }
 
     #endregion
 

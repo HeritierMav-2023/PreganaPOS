@@ -12,6 +12,12 @@ public interface IProductRepository
     IReadOnlyCollection<Product> Search(string? name, string? code, int? categoryId, bool includeInactive);
     void Add(Product product);
     void Update(Product product);
+    Task<int> NextIdAsync(CancellationToken cancellationToken = default) => Task.FromResult(NextId());
+    Task<Product?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => Task.FromResult(GetById(id));
+    Task<Product?> GetByCodeAsync(string code, CancellationToken cancellationToken = default) => Task.FromResult(GetByCode(code));
+    Task<IReadOnlyCollection<Product>> SearchAsync(string? name, string? code, int? categoryId, bool includeInactive, CancellationToken cancellationToken = default) => Task.FromResult(Search(name, code, categoryId, includeInactive));
+    Task AddAsync(Product product, CancellationToken cancellationToken = default) { Add(product); return Task.CompletedTask; }
+    Task UpdateAsync(Product product, CancellationToken cancellationToken = default) { Update(product); return Task.CompletedTask; }
 }
 
 #endregion
@@ -23,6 +29,9 @@ public interface ICategoryRepository
     Category? GetById(int id);
     IReadOnlyCollection<Category> GetAll();
     void Add(Category category);
+    Task<Category?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => Task.FromResult(GetById(id));
+    Task<IReadOnlyCollection<Category>> GetAllAsync(CancellationToken cancellationToken = default) => Task.FromResult(GetAll());
+    Task AddAsync(Category category, CancellationToken cancellationToken = default) { Add(category); return Task.CompletedTask; }
 }
 
 #endregion
@@ -33,6 +42,8 @@ public interface ICustomerRepository
 {
     Customer? GetById(int id);
     void Add(Customer customer);
+    Task<Customer?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => Task.FromResult(GetById(id));
+    Task AddAsync(Customer customer, CancellationToken cancellationToken = default) { Add(customer); return Task.CompletedTask; }
 }
 
 #endregion
@@ -44,6 +55,10 @@ public interface ISaleRepository
     Sale? GetById(int id);
     IReadOnlyCollection<Sale> GetBetween(DateTime start, DateTime end);
     void Add(Sale sale);
+    Task<int> NextIdAsync(CancellationToken cancellationToken = default) => Task.FromResult(NextId());
+    Task<Sale?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => Task.FromResult(GetById(id));
+    Task<IReadOnlyCollection<Sale>> GetBetweenAsync(DateTime start, DateTime end, CancellationToken cancellationToken = default) => Task.FromResult(GetBetween(start, end));
+    Task AddAsync(Sale sale, CancellationToken cancellationToken = default) { Add(sale); return Task.CompletedTask; }
 }
 
 #endregion
@@ -53,6 +68,8 @@ public interface IPurchaseRepository
 {
     IReadOnlyCollection<Purchase> GetBetween(DateTime start, DateTime end);
     void Add(Purchase purchase);
+    Task<IReadOnlyCollection<Purchase>> GetBetweenAsync(DateTime start, DateTime end, CancellationToken cancellationToken = default) => Task.FromResult(GetBetween(start, end));
+    Task AddAsync(Purchase purchase, CancellationToken cancellationToken = default) { Add(purchase); return Task.CompletedTask; }
 }
 
 #endregion
@@ -62,6 +79,8 @@ public interface IExpenseRepository
 {
     IReadOnlyCollection<Expense> GetBetween(DateOnly start, DateOnly end);
     void Add(Expense expense);
+    Task<IReadOnlyCollection<Expense>> GetBetweenAsync(DateOnly start, DateOnly end, CancellationToken cancellationToken = default) => Task.FromResult(GetBetween(start, end));
+    Task AddAsync(Expense expense, CancellationToken cancellationToken = default) { Add(expense); return Task.CompletedTask; }
 }
 #endregion
 
@@ -70,5 +89,11 @@ public interface IExpenseRepository
 public interface IUnitOfWork
 {
     void Execute(Action operation);
+    Task ExecuteAsync(Func<CancellationToken, Task> operation, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        Execute(() => operation(cancellationToken).GetAwaiter().GetResult());
+        return Task.CompletedTask;
+    }
 }
 #endregion

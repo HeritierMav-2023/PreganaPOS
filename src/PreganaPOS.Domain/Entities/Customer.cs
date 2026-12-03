@@ -7,12 +7,17 @@ public sealed class Customer
 {
     #region Propriétes
 
-    public int Id { get; }
+    public int Id { get; private set; }
     public string FullName { get; private set; }
     public string? PhoneNumber { get; private set; }
     public string? Address { get; private set; }
     public string? Email { get; private set; }
     public bool IsActive { get; private set; }
+
+    private Customer()
+    {
+        FullName = string.Empty;
+    }
 
     #endregion
 

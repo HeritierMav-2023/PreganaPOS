@@ -9,12 +9,16 @@ public sealed class Purchase
 
     private readonly List<PurchaseItem> items = [];
 
-    public int Id { get; }
-    public string? SupplierName { get; }
-    public DateTime Date { get; }
+    public int Id { get; private set; }
+    public string? SupplierName { get; private set; }
+    public DateTime Date { get; private set; }
     public decimal TotalAmount => items.Sum(item => item.Total);
     public IReadOnlyCollection<PurchaseItem> Items => items.AsReadOnly();
     public bool IsValidated { get; private set; }
+
+    private Purchase()
+    {
+    }
 
     #endregion
 

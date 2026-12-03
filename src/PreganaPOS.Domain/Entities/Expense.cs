@@ -7,11 +7,16 @@ public sealed class Expense
 {
     #region Propriétes
 
-    public int Id { get; }
+    public int Id { get; private set; }
     public string Description { get; private set; }
     public decimal Amount { get; private set; }
     public DateOnly Date { get; private set; }
     public string? Category { get; private set; }
+
+    private Expense()
+    {
+        Description = string.Empty;
+    }
 
     #endregion
 

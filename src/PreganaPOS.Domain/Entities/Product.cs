@@ -7,7 +7,7 @@ public sealed class Product
 {
     #region Propriétes
 
-    public int Id { get; }
+    public int Id { get; private set; }
     public string Code { get; private set; }
     public string Name { get; private set; }
     public string? Description { get; private set; }
@@ -18,6 +18,12 @@ public sealed class Product
     public bool IsActive { get; private set; }
 
     #endregion
+
+    private Product()
+    {
+        Code = string.Empty;
+        Name = string.Empty;
+    }
 
     #region Constructeur
 

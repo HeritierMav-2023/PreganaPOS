@@ -7,10 +7,14 @@ public sealed class PurchaseItem
 {
     #region Propriétes
 
-    public int ProductId { get; }
-    public int Quantity { get; }
-    public decimal UnitCost { get; }
+    public int ProductId { get; private set; }
+    public int Quantity { get; private set; }
+    public decimal UnitCost { get; private set; }
     public decimal Total => Quantity * UnitCost;
+
+    private PurchaseItem()
+    {
+    }
 
     #endregion
 

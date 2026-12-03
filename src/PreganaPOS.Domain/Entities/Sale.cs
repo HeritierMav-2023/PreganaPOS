@@ -27,14 +27,19 @@ public sealed class Sale
     private readonly List<SaleItem> items = [];
     private readonly Dictionary<int, int> returnedQuantities = [];
 
-    public int Id { get; }
-    public string SaleNumber { get; }
-    public DateTime Date { get; }
-    public int? CustomerId { get; }
+    public int Id { get; private set; }
+    public string SaleNumber { get; private set; }
+    public DateTime Date { get; private set; }
+    public int? CustomerId { get; private set; }
     public decimal TotalAmount => items.Sum(item => item.Total);
-    public PaymentMethod PaymentMethod { get; }
+    public PaymentMethod PaymentMethod { get; private set; }
     public SaleStatus Status { get; private set; }
     public IReadOnlyCollection<SaleItem> Items => items.AsReadOnly();
+
+    private Sale()
+    {
+        SaleNumber = string.Empty;
+    }
 
     #endregion
 
