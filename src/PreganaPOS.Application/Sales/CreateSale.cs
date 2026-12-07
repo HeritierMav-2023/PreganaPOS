@@ -47,11 +47,11 @@ public sealed class CreateSaleService(
 
         if (command.CustomerId.HasValue && customers.GetById(command.CustomerId.Value) is null)
         {
-            throw new InvalidOperationException("Le client est introuvable.");
+            throw new KeyNotFoundException("Le client est introuvable.");
         }
 
         var productsById = command.Items
-            .Select(item => products.GetById(item.ProductId) ?? throw new InvalidOperationException($"Le produit {item.ProductId} est introuvable."))
+            .Select(item => products.GetById(item.ProductId) ?? throw new KeyNotFoundException($"Le produit {item.ProductId} est introuvable."))
             .ToDictionary(product => product.Id);
 
         var sale = new Sale(
@@ -86,14 +86,14 @@ public sealed class CreateSaleService(
 
         if (command.CustomerId.HasValue && await customers.GetByIdAsync(command.CustomerId.Value, cancellationToken) is null)
         {
-            throw new InvalidOperationException("Le client est introuvable.");
+            throw new KeyNotFoundException("Le client est introuvable.");
         }
 
         var productList = new List<Product>();
         foreach (var item in command.Items)
         {
             var product = await products.GetByIdAsync(item.ProductId, cancellationToken)
-                ?? throw new InvalidOperationException($"Le produit {item.ProductId} est introuvable.");
+                ?? throw new KeyNotFoundException($"Le produit {item.ProductId} est introuvable.");
             productList.Add(product);
         }
 

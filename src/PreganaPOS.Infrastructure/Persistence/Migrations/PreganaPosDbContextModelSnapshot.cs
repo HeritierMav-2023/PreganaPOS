@@ -277,6 +277,38 @@ namespace PreganaPOS.Infrastructure.Persistence.Migrations
                     b.ToTable("SaleItems");
                 });
 
+            modelBuilder.Entity("PreganaPOS.Domain.Entities.StockMovement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId", "Date");
+
+                    b.ToTable("StockMovements");
+                });
+
             modelBuilder.Entity("PreganaPOS.Domain.Entities.Product", b =>
                 {
                     b.HasOne("PreganaPOS.Domain.Entities.Category", null)

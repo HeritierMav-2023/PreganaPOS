@@ -21,6 +21,7 @@ public sealed class PreganaPosDbContext(DbContextOptions<PreganaPosDbContext> op
     public DbSet<Purchase> Purchases => Set<Purchase>();
     public DbSet<PurchaseItem> PurchaseItems => Set<PurchaseItem>();
     public DbSet<Expense> Expenses => Set<Expense>();
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
     #endregion
 
@@ -39,6 +40,13 @@ public sealed class PreganaPosDbContext(DbContextOptions<PreganaPosDbContext> op
             entity.Property(product => product.PurchasePrice).HasPrecision(18, 2);
             entity.Property(product => product.SalePrice).HasPrecision(18, 2);
             entity.HasOne<Category>().WithMany(category => category.Products).HasForeignKey(product => product.CategoryId);
+        });
+
+        modelBuilder.Entity<StockMovement>(entity =>
+        {
+            entity.HasKey(movement => movement.Id);
+            entity.Property(movement => movement.Reason).HasMaxLength(500).IsRequired();
+            entity.HasIndex(movement => new { movement.ProductId, movement.Date });
         });
 
         #endregion

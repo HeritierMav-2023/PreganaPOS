@@ -7,12 +7,17 @@ public sealed class StockMovement
 {
     #region Propriétes
 
-    public int Id { get; }
-    public int ProductId { get; }
-    public int Quantity { get; }
-    public StockMovementType Type { get; }
-    public DateTime Date { get; }
-    public string Reason { get; }
+    public int Id { get; private set; }
+    public int ProductId { get; private set; }
+    public int Quantity { get; private set; }
+    public StockMovementType Type { get; private set; }
+    public DateTime Date { get; private set; }
+    public string Reason { get; private set; }
+
+    private StockMovement()
+    {
+        Reason = string.Empty;
+    }
 
     #endregion
 

@@ -41,7 +41,7 @@ public sealed class ProductService(IProductRepository products, ICategoryReposit
 
         if (categories.GetById(command.CategoryId) is null)
         {
-            throw new InvalidOperationException("La catégorie est introuvable.");
+            throw new KeyNotFoundException("La catégorie est introuvable.");
         }
 
         if (products.GetByCode(command.Code) is not null)
@@ -59,7 +59,7 @@ public sealed class ProductService(IProductRepository products, ICategoryReposit
         ArgumentNullException.ThrowIfNull(command);
         if (await categories.GetByIdAsync(command.CategoryId, cancellationToken) is null)
         {
-            throw new InvalidOperationException("La catégorie est introuvable.");
+            throw new KeyNotFoundException("La catégorie est introuvable.");
         }
 
         if (await products.GetByCodeAsync(command.Code, cancellationToken) is not null)

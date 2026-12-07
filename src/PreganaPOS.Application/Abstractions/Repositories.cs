@@ -59,6 +59,8 @@ public interface ISaleRepository
     Task<Sale?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => Task.FromResult(GetById(id));
     Task<IReadOnlyCollection<Sale>> GetBetweenAsync(DateTime start, DateTime end, CancellationToken cancellationToken = default) => Task.FromResult(GetBetween(start, end));
     Task AddAsync(Sale sale, CancellationToken cancellationToken = default) { Add(sale); return Task.CompletedTask; }
+    Task UpdateAsync(Sale sale, CancellationToken cancellationToken = default) { Update(sale); return Task.CompletedTask; }
+    void Update(Sale sale) { }
 }
 
 #endregion
@@ -81,6 +83,16 @@ public interface IExpenseRepository
     void Add(Expense expense);
     Task<IReadOnlyCollection<Expense>> GetBetweenAsync(DateOnly start, DateOnly end, CancellationToken cancellationToken = default) => Task.FromResult(GetBetween(start, end));
     Task AddAsync(Expense expense, CancellationToken cancellationToken = default) { Add(expense); return Task.CompletedTask; }
+}
+
+public interface IStockMovementRepository
+{
+    int NextId();
+    IReadOnlyCollection<StockMovement> GetBetween(DateTime? start, DateTime? end);
+    void Add(StockMovement movement);
+    Task<int> NextIdAsync(CancellationToken cancellationToken = default) => Task.FromResult(NextId());
+    Task<IReadOnlyCollection<StockMovement>> GetBetweenAsync(DateTime? start, DateTime? end, CancellationToken cancellationToken = default) => Task.FromResult(GetBetween(start, end));
+    Task AddAsync(StockMovement movement, CancellationToken cancellationToken = default) { Add(movement); return Task.CompletedTask; }
 }
 #endregion
 
