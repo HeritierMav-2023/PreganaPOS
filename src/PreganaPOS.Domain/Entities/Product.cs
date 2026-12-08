@@ -28,6 +28,19 @@ public sealed class Product
     #region Constructeur
 
     public Product(
+        string code,
+        string name,
+        string? description,
+        decimal purchasePrice,
+        decimal salePrice,
+        int quantityInStock,
+        int categoryId,
+        bool isActive = true)
+        : this(0, code, name, description, purchasePrice, salePrice, quantityInStock, categoryId, isActive)
+    {
+    }
+
+    public Product(
         int id,
         string code,
         string name,

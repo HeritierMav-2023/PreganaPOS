@@ -12,8 +12,6 @@ namespace PreganaPOS.Infrastructure.Persistence;
 /// <param name="db"></param>
 public sealed class ProductRepository(PreganaPosDbContext db) : IProductRepository
 {
-    public int NextId() 
-        => (db.Products.Select(product => (int?)product.Id).Max() ?? 0) + 1;
     public Product? GetById(int id) => db.Products.Find(id);
     public Product? GetByCode(string code) 
         => db.Products.FirstOrDefault(product => product.Code == code);
@@ -22,8 +20,6 @@ public sealed class ProductRepository(PreganaPosDbContext db) : IProductReposito
         .ToArray();
     public void Add(Product product) { db.Products.Add(product); db.SaveChanges(); }
     public void Update(Product product) { db.Products.Update(product); db.SaveChanges(); }
-    public async Task<int> NextIdAsync(CancellationToken cancellationToken = default) 
-        => (await db.Products.MaxAsync(product => (int?)product.Id, cancellationToken) ?? 0) + 1;
     public Task<Product?> GetByIdAsync(int id, CancellationToken cancellationToken = default) 
         => db.Products.AsNoTracking()
         .FirstOrDefaultAsync(product => product.Id == id, cancellationToken);

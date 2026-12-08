@@ -1,6 +1,6 @@
-@PreganaPos.API_HostAddress = http://localhost:5143
+@PreganaPOS.API_HostAddress = http://localhost:5258
 
-GET {{PreganaPos.API_HostAddress}}/weatherforecast/
+GET {{PreganaPOS.API_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###

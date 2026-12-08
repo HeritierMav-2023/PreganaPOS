@@ -6,13 +6,11 @@ namespace PreganaPOS.Application.Abstractions;
 
 public interface IProductRepository
 {
-    int NextId();
     Product? GetById(int id);
     Product? GetByCode(string code);
     IReadOnlyCollection<Product> Search(string? name, string? code, int? categoryId, bool includeInactive);
     void Add(Product product);
     void Update(Product product);
-    Task<int> NextIdAsync(CancellationToken cancellationToken = default) => Task.FromResult(NextId());
     Task<Product?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => Task.FromResult(GetById(id));
     Task<Product?> GetByCodeAsync(string code, CancellationToken cancellationToken = default) => Task.FromResult(GetByCode(code));
     Task<IReadOnlyCollection<Product>> SearchAsync(string? name, string? code, int? categoryId, bool includeInactive, CancellationToken cancellationToken = default) => Task.FromResult(Search(name, code, categoryId, includeInactive));
