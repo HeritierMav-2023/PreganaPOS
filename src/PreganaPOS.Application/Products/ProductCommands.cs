@@ -22,6 +22,15 @@ public sealed record CreateProductCommand(
     int QuantityInStock,
     int CategoryId);
 
+public sealed record UpdateProductCommand(
+    string Code,
+    string Name,
+    string? Description,
+    decimal PurchasePrice,
+    decimal SalePrice,
+    int QuantityInStock,
+    int CategoryId);
+
 /// <summary>
 /// Query to search for products with optional filters and pagination
 /// </summary>
@@ -89,6 +98,53 @@ public sealed class ProductService(IProductRepository products, ICategoryReposit
 
         products.Add(product);
         return ToDto(product);
+    }
+
+    public async Task<ProductDto?> UpdateAsync(int id, UpdateProductCommand command, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+
+        var product = await products.GetByIdAsync(id, cancellationToken);
+        if (product is null)
+        {
+            return null;
+        }
+
+        if (await products.GetByCodeAsync(command.Code, cancellationToken) is { } existing
+            && existing.Id != id)
+        {
+            throw new InvalidOperationException("Le code produit existe déjà.");
+        }
+
+        if (await categories.GetByIdAsync(command.CategoryId, cancellationToken) is null)
+        {
+            throw new KeyNotFoundException("La catégorie est introuvable.");
+        }
+
+        product.Update(
+            command.Code,
+            command.Name,
+            command.Description,
+            command.PurchasePrice,
+            command.SalePrice,
+            command.QuantityInStock,
+            command.CategoryId);
+
+        await products.UpdateAsync(product, cancellationToken);
+        return ToDto(product);
+    }
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var product = await products.GetByIdAsync(id, cancellationToken);
+        if (product is null)
+        {
+            return false;
+        }
+
+        product.Deactivate();
+        await products.UpdateAsync(product, cancellationToken);
+        return true;
     }
 
     /// <summary>

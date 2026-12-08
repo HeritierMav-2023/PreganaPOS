@@ -49,11 +49,9 @@ public interface ICustomerRepository
 #region Vente
 public interface ISaleRepository
 {
-    int NextId();
     Sale? GetById(int id);
     IReadOnlyCollection<Sale> GetBetween(DateTime start, DateTime end);
     void Add(Sale sale);
-    Task<int> NextIdAsync(CancellationToken cancellationToken = default) => Task.FromResult(NextId());
     Task<Sale?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => Task.FromResult(GetById(id));
     Task<IReadOnlyCollection<Sale>> GetBetweenAsync(DateTime start, DateTime end, CancellationToken cancellationToken = default) => Task.FromResult(GetBetween(start, end));
     Task AddAsync(Sale sale, CancellationToken cancellationToken = default) { Add(sale); return Task.CompletedTask; }

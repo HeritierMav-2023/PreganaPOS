@@ -113,9 +113,6 @@ public sealed class CustomerRepository(PreganaPosDbContext db) : ICustomerReposi
 /// <param name="db"></param>
 public sealed class SaleRepository(PreganaPosDbContext db) : ISaleRepository
 {
-    public int NextId() 
-        => (db.Sales.Select(sale => (int?)sale.Id).Max() ?? 0) + 1;
-
     public Sale? GetById(int id) 
         => db.Sales.Include(sale => sale.Items)
         .FirstOrDefault(sale => sale.Id == id);
@@ -127,9 +124,6 @@ public sealed class SaleRepository(PreganaPosDbContext db) : ISaleRepository
     { 
         db.Sales.Add(sale); db.SaveChanges();
     }
-    public async Task<int> NextIdAsync(CancellationToken cancellationToken = default) 
-        => (await db.Sales.MaxAsync(sale => (int?)sale.Id, cancellationToken) ?? 0) + 1;
-
     public Task<Sale?> GetByIdAsync(int id, CancellationToken cancellationToken = default) 
         => db.Sales.Include(sale => sale.Items).FirstOrDefaultAsync(sale => sale.Id == id, cancellationToken);
     public async Task<IReadOnlyCollection<Sale>> GetBetweenAsync(DateTime start, DateTime end, CancellationToken cancellationToken = default)
