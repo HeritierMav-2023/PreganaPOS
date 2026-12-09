@@ -55,7 +55,6 @@ public sealed class CreateSaleService(
             .ToDictionary(product => product.Id);
 
         var sale = new Sale(
-            sales.NextId(),
             $"V-{DateTime.UtcNow:yyyyMMddHHmmssfff}",
             DateTime.UtcNow,
             command.CustomerId,
@@ -98,7 +97,7 @@ public sealed class CreateSaleService(
         }
 
         var productsById = productList.ToDictionary(product => product.Id);
-        var sale = new Sale(await sales.NextIdAsync(cancellationToken), $"V-{DateTime.UtcNow:yyyyMMddHHmmssfff}", DateTime.UtcNow, command.CustomerId, command.PaymentMethod);
+        var sale = new Sale($"V-{DateTime.UtcNow:yyyyMMddHHmmssfff}", DateTime.UtcNow, command.CustomerId, command.PaymentMethod);
         foreach (var item in command.Items)
         {
             sale.AddItem(productsById[item.ProductId], item.Quantity, item.Discount);

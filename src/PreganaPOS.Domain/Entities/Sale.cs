@@ -46,6 +46,15 @@ public sealed class Sale
     #region Methodes
 
     public Sale(
+        string saleNumber,
+        DateTime date,
+        int? customerId,
+        PaymentMethod paymentMethod)
+        : this(0, saleNumber, date, customerId, paymentMethod)
+    {
+    }
+
+    public Sale(
         int id,
         string saleNumber,
         DateTime date,

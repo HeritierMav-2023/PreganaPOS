@@ -24,6 +24,16 @@ public sealed class StockMovement
     #region Constructeurs
 
     public StockMovement(
+        int productId,
+        int quantity,
+        StockMovementType type,
+        DateTime date,
+        string reason)
+        : this(0, productId, quantity, type, date, reason)
+    {
+    }
+
+    public StockMovement(
         int id,
         int productId,
         int quantity,
