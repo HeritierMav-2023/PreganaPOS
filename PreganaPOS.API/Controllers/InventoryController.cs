@@ -34,6 +34,22 @@ public sealed class InventoryController(InventoryService inventory) : Controller
         }
     }
 
+    [HttpGet("movements")]
+    [ProducesResponseType(typeof(IReadOnlyCollection<StockMovementDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<IReadOnlyCollection<StockMovementDto>>> GetMovements(
+        [FromQuery] DateTime? start,
+        [FromQuery] DateTime? end,
+        CancellationToken cancellationToken = default)
+    {
+        if (start.HasValue && end.HasValue && start.Value > end.Value)
+        {
+            return BadRequest("La date de début doit être antérieure ou égale à la date de fin.");
+        }
+
+        return Ok(await inventory.GetMovementsAsync(start, end, cancellationToken));
+    }
+
     [HttpPost("{productId:int}/entries")]
     [ProducesResponseType(typeof(StockMovementDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
