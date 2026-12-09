@@ -52,10 +52,8 @@ public sealed class ProductRepository(PreganaPosDbContext db) : IProductReposito
 
 public sealed class StockMovementRepository(PreganaPosDbContext db) : IStockMovementRepository
 {
-    public int NextId() => (db.StockMovements.Select(movement => (int?)movement.Id).Max() ?? 0) + 1;
     public IReadOnlyCollection<StockMovement> GetBetween(DateTime? start, DateTime? end) => Query(start, end).ToArray();
     public void Add(StockMovement movement) { db.StockMovements.Add(movement); db.SaveChanges(); }
-    public async Task<int> NextIdAsync(CancellationToken cancellationToken = default) => (await db.StockMovements.MaxAsync(movement => (int?)movement.Id, cancellationToken) ?? 0) + 1;
     public async Task<IReadOnlyCollection<StockMovement>> GetBetweenAsync(DateTime? start, DateTime? end, CancellationToken cancellationToken = default) => await Query(start, end).ToArrayAsync(cancellationToken);
     public async Task AddAsync(StockMovement movement, CancellationToken cancellationToken = default) { await db.StockMovements.AddAsync(movement, cancellationToken); await db.SaveChangesAsync(cancellationToken); }
     private IQueryable<StockMovement> Query(DateTime? start, DateTime? end) => db.StockMovements.AsNoTracking()

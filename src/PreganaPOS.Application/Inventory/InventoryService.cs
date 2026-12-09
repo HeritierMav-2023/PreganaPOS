@@ -40,7 +40,7 @@ public sealed class InventoryService(
     {
         var product = await products.GetByIdAsync(productId, cancellationToken)
             ?? throw new KeyNotFoundException($"Le produit {productId} est introuvable.");
-        var movement = new StockMovement(await movements.NextIdAsync(cancellationToken), productId, quantity, type, DateTime.UtcNow, reason);
+        var movement = new StockMovement(productId, quantity, type, DateTime.UtcNow, reason);
 
         await unitOfWork.ExecuteAsync(async token =>
         {

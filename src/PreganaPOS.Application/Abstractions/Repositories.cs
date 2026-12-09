@@ -83,10 +83,8 @@ public interface IExpenseRepository
 
 public interface IStockMovementRepository
 {
-    int NextId();
     IReadOnlyCollection<StockMovement> GetBetween(DateTime? start, DateTime? end);
     void Add(StockMovement movement);
-    Task<int> NextIdAsync(CancellationToken cancellationToken = default) => Task.FromResult(NextId());
     Task<IReadOnlyCollection<StockMovement>> GetBetweenAsync(DateTime? start, DateTime? end, CancellationToken cancellationToken = default) => Task.FromResult(GetBetween(start, end));
     Task AddAsync(StockMovement movement, CancellationToken cancellationToken = default) { Add(movement); return Task.CompletedTask; }
 }
