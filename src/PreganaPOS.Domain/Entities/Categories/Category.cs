@@ -1,4 +1,4 @@
-namespace PreganaPOS.Domain.Entities;
+namespace PreganaPOS.Domain.Entities.Categories;
 
 /// <summary>
 /// Classe Category

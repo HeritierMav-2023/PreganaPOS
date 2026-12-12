@@ -1,5 +1,6 @@
 using PreganaPOS.Application.Abstractions;
 using PreganaPOS.Domain.Entities;
+using PreganaPOS.Domain.Entities.Sales;
 
 namespace PreganaPOS.Application.Sales;
 

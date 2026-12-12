@@ -1,4 +1,4 @@
-namespace PreganaPOS.Domain.Entities;
+namespace PreganaPOS.Domain.Entities.Expenses;
 
 /// <summary>
 /// Classe Frais

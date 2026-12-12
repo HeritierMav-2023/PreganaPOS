@@ -1,4 +1,6 @@
-namespace PreganaPOS.Domain.Entities;
+using PreganaPOS.Domain.Entities.Goods;
+namespace PreganaPOS.Domain.Entities.Purchases;
+
 
 /// <summary>
 /// Classe Achat 
@@ -35,35 +37,35 @@ public sealed class Purchase
 
     #region Methodes
 
-    public void AddItem(int productId, int quantity, decimal unitCost)
+    public void AddItem(GoodsId goodsId , double quantity, decimal unitCost)
     {
         EnsureNotValidated();
-        items.Add(new PurchaseItem(productId, quantity, unitCost));
+        items.Add(new PurchaseItem(goodsId, quantity, unitCost));
     }
 
-    public void Validate(IEnumerable<Product> products)
+    /// <summary>/// Valide l'achat et met à jour le stock des produits/// </summary>
+    public void Validate(IEnumerable<Goods.Goods> goods)
     {
-        ArgumentNullException.ThrowIfNull(products);
+        ArgumentNullException.ThrowIfNull(goods);
         EnsureNotValidated();
 
         if (items.Count == 0)
         {
-            throw new InvalidOperationException("Un achat doit contenir au moins un produit.");
+            throw new InvalidOperationException(
+                "Un achat doit contenir au moins un produit.");
         }
 
-        var productById = products.ToDictionary(product => product.Id);
+        var goodsById = goods.ToDictionary(item => item.Id);
         foreach (var item in items)
         {
-            if (!productById.ContainsKey(item.ProductId))
+            if (!goodsById.TryGetValue(item.GoodsId, out var good))
             {
-                throw new InvalidOperationException($"Le produit {item.ProductId} est introuvable.");
+                throw new InvalidOperationException(
+                    $"Le produit {item.GoodsId} est introuvable.");
             }
+            goodsById[item.GoodsId].IncreaseStock(item.Quantity);
         }
 
-        foreach (var item in items)
-        {
-            productById[item.ProductId].IncreaseStock(item.Quantity);
-        }
 
         IsValidated = true;
     }

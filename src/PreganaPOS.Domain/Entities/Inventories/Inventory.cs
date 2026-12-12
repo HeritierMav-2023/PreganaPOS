@@ -1,6 +1,6 @@
 using PreganaPOS.Domain.Entities;
 
-namespace PreganaPOS.Domain;
+namespace PreganaPOS.Domain.Entities.Inventories;
 
 /// <summary>
 /// Classe Inventaire
@@ -19,31 +19,44 @@ public sealed class Inventory
 
     public StockMovement RecordEntry(
         int id,
-        Product product,
-        int quantity,
+        Goods.Goods goods,
+        double quantity,
         DateTime date,
         string reason)
     {
-        ArgumentNullException.ThrowIfNull(product);
+        ArgumentNullException.ThrowIfNull(goods);
 
-        var movement = new StockMovement(id, product.Id, quantity, StockMovementType.Entry, date, reason);
-        product.IncreaseStock(quantity);
+        var movement = new StockMovement(
+            id, goods.Id, 
+            quantity, StockMovementType.Entry,
+            date, reason);
+
+        goods.IncreaseStock(quantity);
+
         movements.Add(movement);
+
         return movement;
     }
 
     public StockMovement RecordExit(
         int id,
-        Product product,
-        int quantity,
+        Goods.Goods goods,
+        double quantity,
         DateTime date,
         string reason)
     {
-        ArgumentNullException.ThrowIfNull(product);
+        ArgumentNullException.ThrowIfNull(goods);
 
-        var movement = new StockMovement(id, product.Id, quantity, StockMovementType.Exit, date, reason);
-        product.DecreaseStock(quantity);
+        goods.DecreaseStock(quantity);
+
+        var movement = new StockMovement(
+            id, goods.Id, 
+            quantity, 
+            StockMovementType.Exit, 
+            date, reason);
+
         movements.Add(movement);
+
         return movement;
     }
     #endregion

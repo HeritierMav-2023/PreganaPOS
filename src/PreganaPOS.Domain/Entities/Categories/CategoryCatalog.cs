@@ -1,6 +1,4 @@
-using PreganaPOS.Domain.Entities;
-
-namespace PreganaPOS.Domain;
+namespace PreganaPOS.Domain.Entities.Categories;
 
 /// <summary>
 /// Classe Category Catalog

@@ -1,6 +1,6 @@
 using PreganaPOS.Application.Abstractions;
 using PreganaPOS.Application.Products;
-using PreganaPOS.Domain.Entities;
+using PreganaPOS.Domain.Entities.Sales;
 
 namespace PreganaPOS.Application.Dashboard;
 

@@ -1,5 +1,10 @@
 using PreganaPOS.Application.Abstractions;
 using PreganaPOS.Domain.Entities;
+using PreganaPOS.Domain.Entities.Categories;
+using PreganaPOS.Domain.Entities.Customers;
+using PreganaPOS.Domain.Entities.Expenses;
+using PreganaPOS.Domain.Entities.Purchases;
+using PreganaPOS.Domain.Entities.Sales;
 
 namespace PreganaPOS.Infrastructure.InMemory;
 
