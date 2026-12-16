@@ -16,17 +16,22 @@ namespace PreganaPOS.Domain.Entities.Goods
         }
 
         private Goods(
-            GoodsId id, string name, 
-            Price unitPrice, string category, 
-            double quantity,double cost, 
-            string type, string barcode, 
-            double earned, string datex, 
+            GoodsId id,
+            string name,
+            Price unitPrice,
+            int categoryId,
+            int quantity,
+            decimal cost,
+            string type,
+            string barcode,
+            decimal earned,
+            string datex,
             string datee)
             : base(id)
         {
             Name = name;
             Price = unitPrice;
-            Category = category;
+            CategoryId = categoryId;
             Quantity = quantity;
             Cost = cost;
             Type = type;
@@ -40,60 +45,84 @@ namespace PreganaPOS.Domain.Entities.Goods
         #endregion
 
         #region Properties
-        public GoodsId GoodsId { get; private set; }
+        public GoodsId Id { get; private set; }
         public string Name { get; private set; } = string.Empty;
-        public string Category { get; private set; } = string.Empty;
-        public double Quantity { get; private set; }
-        public double Cost { get; private set; }
+        public int Quantity { get; private set; }
+        public decimal Cost { get; private set; }
         public Price Price { get; private set; } = null!;
         public string Type { get; private set; } = string.Empty;
         public string Barcode { get; private set; } = string.Empty;
-        public double Earned { get; private set; }
+        public decimal Earned { get; private set; }
         public string Datex { get; private set; } = string.Empty;
         public string Datee { get; private set; } = string.Empty;
         public bool IsActive { get; private set; }
+        public int CategoryId { get; private set; }
 
         #endregion
 
         #region Methodes 
 
+        /// <summary>
+        /// Creates a new instance of the Goods entity with the specified parameters.
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="unitPrice"></param>
+        /// <param name="categoryId"></param>
+        /// <param name="quantity"></param>
+        /// <param name="cost"></param>
+        /// <param name="type"></param>
+        /// <param name="barcode"></param>
+        /// <param name="earned"></param>
+        /// <param name="datex"></param>
+        /// <param name="datee"></param>
+        /// <returns></returns>
+        /// <exception cref="DomainException"></exception>
         public static Goods Create(
-            string name, 
-            decimal unitPrice, 
-            string category,
-            double quantity, 
-            double cost, 
+            string name,
+            decimal unitPrice,
+            int categoryId,
+            int quantity,
+            decimal cost,
             string type,
-            string barcode, 
-            double earned, 
-            string datex, 
+            string barcode,
+            decimal earned,
+            string datex,
             string datee)
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new DomainException("The goods name is required."); 
+                throw new DomainException(
+                    "The goods name is required.");
             }
-            // Validate that the unit price is greater than zero
+
             if (unitPrice <= 0)
             {
-                throw new DomainException("The unit price must be a positive value.");
+                throw new DomainException(
+                    "The unit price must be greater than zero.");
+            }
+
+            if (categoryId <= 0)
+            {
+                throw new DomainException(
+                    "The category is required.");
             }
 
             if (quantity < 0)
             {
-                throw new DomainException("La quantité ne peut pas être négative.");
+                throw new DomainException(
+                    "La quantité ne peut pas être négative.");
             }
-
             if (cost < 0)
             {
-                throw new DomainException("Le coût ne peut pas être négatif.");
+                throw new DomainException(
+                    "Le coût ne peut pas être négatif.");
             }
 
             return new Goods(
                 GoodsId.New(),
                 name.Trim(),
                 Price.Create(unitPrice),
-                category?.Trim() ?? string.Empty,
+                categoryId,
                 quantity,
                 cost,
                 type?.Trim() ?? string.Empty,
@@ -108,7 +137,7 @@ namespace PreganaPOS.Domain.Entities.Goods
             Price = Price.Create(unitPrice);
         }
 
-        public void IncreaseStock(double quantity)
+        public void IncreaseStock(int quantity)
         {
             if (quantity <= 0)
             {
@@ -118,7 +147,7 @@ namespace PreganaPOS.Domain.Entities.Goods
             Quantity += quantity;
         }
 
-        public void DecreaseStock(double quantity)
+        public void DecreaseStock(int quantity)
         {
             if (quantity <= 0)
             {
@@ -137,3 +166,10 @@ namespace PreganaPOS.Domain.Entities.Goods
         #endregion
     }
 }
+
+
+#region Remarque
+/*
+ Factory (Create)est préférable à un constructeur public, car elle centralise la création et les validations métier.
+ */
+#endregion

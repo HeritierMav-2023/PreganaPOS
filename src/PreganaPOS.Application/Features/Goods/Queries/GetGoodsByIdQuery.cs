@@ -1,11 +1,11 @@
 ﻿using PreganaPOS.Application.Abstractions;
 using PreganaPOS.Application.Common.Interfaces;
 using PreganaPOS.Application.Common.Results;
-using PreganaPOS.Application.Goods.Dtos;
+using PreganaPOS.Application.Features.Goods.Dtos;
 using GoodsId = PreganaPOS.Domain.Entities.Goods.GoodsId;
 
 
-namespace PreganaPOS.Application.Goods.Queries
+namespace PreganaPOS.Application.Features.Goods.Queries
 {
     #region I-GetsId Query
 
@@ -69,7 +69,7 @@ namespace PreganaPOS.Application.Goods.Queries
                 goods.Id.Value,
                 goods.Name,
                 goods.Price.Amount,
-                goods.Category,
+                goods.CategoryId,
                 goods.Quantity,
                 goods.Cost,
                 goods.Type,

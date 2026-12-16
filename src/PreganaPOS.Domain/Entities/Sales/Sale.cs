@@ -120,26 +120,26 @@ public sealed class Sale
                 "Une vente doit contenir au moins un article.");
         }
 
-        var goodsById = goods.ToDictionary(item => item.Id);
+        //var goodsById = goods.ToDictionary(item => item.Id);
 
-        var quantities = items
-         .GroupBy(item => item.GoodsId)
-         .Select(group => new
-         {
-             GoodsId = group.Key,
-             Quantity = group.Sum(item => item.Quantity)
-         });
+        //var quantities = items
+        // .GroupBy(item => item.GoodsId)
+        // .Select(group => new
+        // {
+        //     GoodsId = group.Key,
+        //     Quantity = group.Sum(item => item.Quantity)
+        // });
 
-        foreach (var item in quantities)
-        {
-            if (!goodsById.TryGetValue(item.GoodsId, out var good))
-            {
-                throw new InvalidOperationException(
-                    $"Le produit {item.GoodsId} est introuvable.");
-            }
+        //foreach (var item in quantities)
+        //{
+        //    if (!goodsById.TryGetValue(item.GoodsId, out var good))
+        //    {
+        //        throw new InvalidOperationException(
+        //            $"Le produit {item.GoodsId} est introuvable.");
+        //    }
 
-            good.DecreaseStock(item.Quantity);
-        }
+        //    good.DecreaseStock(item.Quantity);
+        //}
 
 
         Status = SaleStatus.Validated;

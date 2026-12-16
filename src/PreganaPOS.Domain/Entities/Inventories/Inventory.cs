@@ -17,47 +17,47 @@ public sealed class Inventory
 
     #region Methode Public
 
-    public StockMovement RecordEntry(
-        int id,
-        Goods.Goods goods,
-        double quantity,
-        DateTime date,
-        string reason)
-    {
-        ArgumentNullException.ThrowIfNull(goods);
+    //public StockMovement RecordEntry(
+    //    int id,
+    //    Goods.Goods goods,
+    //    double quantity,
+    //    DateTime date,
+    //    string reason)
+    //{
+    //    ArgumentNullException.ThrowIfNull(goods);
 
-        var movement = new StockMovement(
-            id, goods.Id, 
-            quantity, StockMovementType.Entry,
-            date, reason);
+    //    var movement = new StockMovement(
+    //        id, goods.Id, 
+    //        quantity, StockMovementType.Entry,
+    //        date, reason);
 
-        goods.IncreaseStock(quantity);
+    //    goods.IncreaseStock(quantity);
 
-        movements.Add(movement);
+    //    movements.Add(movement);
 
-        return movement;
-    }
+    //    return movement;
+    //}
 
-    public StockMovement RecordExit(
-        int id,
-        Goods.Goods goods,
-        double quantity,
-        DateTime date,
-        string reason)
-    {
-        ArgumentNullException.ThrowIfNull(goods);
+    //public StockMovement RecordExit(
+    //    int id,
+    //    Goods.Goods goods,
+    //    double quantity,
+    //    DateTime date,
+    //    string reason)
+    //{
+    //    ArgumentNullException.ThrowIfNull(goods);
 
-        goods.DecreaseStock(quantity);
+    //    goods.DecreaseStock(quantity);
 
-        var movement = new StockMovement(
-            id, goods.Id, 
-            quantity, 
-            StockMovementType.Exit, 
-            date, reason);
+    //    var movement = new StockMovement(
+    //        id, goods.Id, 
+    //        quantity, 
+    //        StockMovementType.Exit, 
+    //        date, reason);
 
-        movements.Add(movement);
+    //    movements.Add(movement);
 
-        return movement;
-    }
+    //    return movement;
+    //}
     #endregion
 }

@@ -21,12 +21,12 @@ namespace PreganaPOS.Domain.Entities.Goods
         /// </summary>
         /// <param name="amount">The non-negative price amount.</param>
         /// <returns>A price representing the specified amount.</returns>
-        /// <exception cref="DomainException">Thrown when amount is negative.</exception>
+        /// <exception cref="DomainException">Thrown when amount is less than or equal to zero.</exception>
         public static Price Create(decimal amount)
         {
-            if (amount < 0)
+            if (amount <= 0)
             {
-                throw new DomainException("The price cannot be negative.");
+                throw new DomainException("The price must be greater than zero.");
             }
 
             return new Price(amount);

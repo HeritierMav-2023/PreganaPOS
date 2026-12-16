@@ -2,12 +2,12 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using PreganaPOS.Application.Abstractions;
-using PreganaPOS.Application.Dashboard;
-using PreganaPOS.Application.Inventory;
-using PreganaPOS.Application.Products;
-using PreganaPOS.Application.Sales;
-using PreganaPOS.Domain.Entities;
+using PreganaPOS.Application.Features.Categories;
+using PreganaPOS.Application.Features.Dashboard;
+using PreganaPOS.Application.Features.Goods.Services;
+using PreganaPOS.Domain.Entities.Categories;
 using PreganaPOS.Infrastructure.Backups;
+using PreganaPOS.Infrastructure.InMemory;
 using PreganaPOS.Infrastructure.Persistence;
 
 
@@ -33,12 +33,7 @@ namespace PreganaPOS.Infrastructure.Extensions
 
             await db.Database.MigrateAsync();
 
-            if (await db.Categories.AnyAsync() is false)
-            {
-                // L'identifiant de Category est généré par SQL Server.
-                db.Categories.Add(new Category(1, "Boissons", "Boissons chaudes et froides."));
-                await db.SaveChangesAsync();
-            }
+            await db.SeedCategoriesAsync();
         }
 
         /// <summary>
@@ -65,13 +60,11 @@ namespace PreganaPOS.Infrastructure.Extensions
         private static void AddServices(this IServiceCollection services, IConfiguration configuration)
         {
             // Register application services with the dependency injection container
-            services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<IGoodsRepository, GoodsRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
-            services.AddScoped<ICustomerRepository, CustomerRepository>();
-            services.AddScoped<ISaleRepository, SaleRepository>();
-            services.AddScoped<IPurchaseRepository, PurchaseRepository>();
-            services.AddScoped<IExpenseRepository, ExpenseRepository>();
-            services.AddScoped<IStockMovementRepository, StockMovementRepository>();
+            services.AddScoped<ISaleRepository, InMemorySaleRepository>();
+            services.AddScoped<IPurchaseRepository, InMemoryPurchaseRepository>();
+            services.AddScoped<IExpenseRepository, InMemoryExpenseRepository>();
             services.AddScoped<IUnitOfWork, EfUnitOfWork>();
             //services.Configure<FirebaseStorageOptions>(configuration.GetSection("FirebaseStorage"));
             services.AddSingleton<IBackupService, FirebaseStorageBackupService>();
@@ -85,12 +78,53 @@ namespace PreganaPOS.Infrastructure.Extensions
         private static void AddRepositories(this IServiceCollection services)
         {
             // Register repositories with the dependency injection container
-            services.AddScoped<ProductService>();
-            services.AddScoped<CreateSaleService>();
-            services.AddScoped<SaleQueryService>();
-            services.AddScoped<ReturnSaleService>();
-            services.AddScoped<InventoryService>();
+            services.AddScoped<CategoryService>();
+            services.AddScoped<GoodsService>();
             services.AddScoped<DashboardService>();
         }
+        /*
+           Pour l'instant je vais juste faire un seed pour les categories
+         */
+
+
+        #region Seed Data Catégories
+
+
+        // seeding data for categories
+        public static async Task SeedCategoriesAsync(
+                this PreganaPosDbContext dbContext)
+        {
+            if (await dbContext.Categories.AnyAsync())
+            {
+                return;
+            }
+
+            var categories = new[]
+            {
+                Category.Create(
+                    "Boissons",
+                    "Boissons chaudes et froides."),
+
+                Category.Create(
+                    "Snacks",
+                    "Petits encas et amuse-gueules."),
+
+                Category.Create(
+                    "Produits laitiers",
+                    "Lait, fromage et yaourt."),
+
+                Category.Create(
+                    "Produits de boulangerie",
+                    "Pain et viennoiseries."),
+
+                Category.Create(
+                    "Fruits et légumes",
+                    "Produits frais.")
+            };
+
+            await dbContext.Categories.AddRangeAsync(categories);
+            await dbContext.SaveChangesAsync();
+        }
+        #endregion
     }
 }

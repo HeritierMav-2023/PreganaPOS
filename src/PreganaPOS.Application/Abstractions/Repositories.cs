@@ -31,12 +31,22 @@ namespace PreganaPOS.Application.Abstractions;
 
 public interface ICategoryRepository
 {
-    Category? GetById(int id);
-    IReadOnlyCollection<Category> GetAll();
-    void Add(Category category);
-    Task<Category?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => Task.FromResult(GetById(id));
-    Task<IReadOnlyCollection<Category>> GetAllAsync(CancellationToken cancellationToken = default) => Task.FromResult(GetAll());
-    Task AddAsync(Category category, CancellationToken cancellationToken = default) { Add(category); return Task.CompletedTask; }
+    Task<Category?> GetByIdAsync(
+         int id,
+         CancellationToken cancellationToken = default);
+
+    Task<Category?> GetByNameAsync(
+        string name,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyCollection<Category>> GetAllAsync(
+        CancellationToken cancellationToken = default);
+
+    //Task AddAsync(
+    //    Category category,
+    //    CancellationToken cancellationToken = default);
+
+    void Update(Category category);
 }
 
 #endregion
@@ -97,20 +107,10 @@ public interface IStockMovementRepository
 }
 #endregion
 
-#region 6-  Goods
+#region 6-  Goods Repository
 
 public interface IGoodsRepository
 {
-    GoodsEntity? GetById(GoodsId id);
-    GoodsEntity? GetByBarcode(string barcode);
-    IReadOnlyCollection<GoodsEntity> Search(
-        string? name,
-        string? barcode,
-        string? category,
-        bool includeInactive);
-
-    void Add(GoodsEntity goods);
-    void Update(GoodsEntity goods);
     Task<GoodsEntity?> GetByIdAsync(
         GoodsId id,
         CancellationToken cancellationToken = default);
@@ -119,39 +119,24 @@ public interface IGoodsRepository
         string barcode,
         CancellationToken cancellationToken = default);
 
-    Task <IReadOnlyCollection<GoodsEntity>> GetAllAsync(
-        CancellationToken cancellationToken = default);
-
-
     Task<IReadOnlyCollection<GoodsEntity>> SearchAsync(
         string? name,
         string? barcode,
-        string? category,
+        int? categoryId,
         bool includeInactive,
-        CancellationToken cancellationToken = default)
-    {
-        return Task.FromResult(
-            Search(name, barcode, category, includeInactive));
-    }
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyCollection<GoodsEntity>> GetAllAsync(
+        CancellationToken cancellationToken = default);
 
     Task AddAsync(
         GoodsEntity goods,
-        CancellationToken cancellationToken = default)
-    {
-        Add(goods);
-        return Task.CompletedTask;
-    }
+        CancellationToken cancellationToken = default);
 
-    Task UpdateAsync(
-        GoodsEntity goods,
-        CancellationToken cancellationToken = default)
-    {
-        Update(goods);
-        return Task.CompletedTask;
-    }
-
-    #endregion
+    void Update(GoodsEntity goods);
 }
+
+#endregion
 
 #region 7- Unit Of Work
 

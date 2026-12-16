@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 using System.Threading.Tasks;
 
-namespace PreganaPOS.Application.Goods.Commands
+namespace PreganaPOS.Application.Features.Goods.Commands
 {
     public sealed record UpdateGoodsCommand(
         string Name,

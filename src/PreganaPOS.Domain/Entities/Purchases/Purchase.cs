@@ -49,22 +49,22 @@ public sealed class Purchase
         ArgumentNullException.ThrowIfNull(goods);
         EnsureNotValidated();
 
-        if (items.Count == 0)
-        {
-            throw new InvalidOperationException(
-                "Un achat doit contenir au moins un produit.");
-        }
+        //if (items.Count == 0)
+        //{
+        //    throw new InvalidOperationException(
+        //        "Un achat doit contenir au moins un produit.");
+        //}
 
-        var goodsById = goods.ToDictionary(item => item.Id);
-        foreach (var item in items)
-        {
-            if (!goodsById.TryGetValue(item.GoodsId, out var good))
-            {
-                throw new InvalidOperationException(
-                    $"Le produit {item.GoodsId} est introuvable.");
-            }
-            goodsById[item.GoodsId].IncreaseStock(item.Quantity);
-        }
+        //var goodsById = goods.ToDictionary(item => item.Id);
+        //foreach (var item in items)
+        //{
+        //    if (!goodsById.TryGetValue(item.GoodsId, out var good))
+        //    {
+        //        throw new InvalidOperationException(
+        //            $"Le produit {item.GoodsId} est introuvable.");
+        //    }
+        //    goodsById[item.GoodsId].IncreaseStock(item.Quantity);
+        //}
 
 
         IsValidated = true;

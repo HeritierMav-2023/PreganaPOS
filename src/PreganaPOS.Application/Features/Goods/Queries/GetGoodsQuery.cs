@@ -1,9 +1,9 @@
 ﻿using PreganaPOS.Application.Abstractions;
 using PreganaPOS.Application.Common.Interfaces;
 using PreganaPOS.Application.Common.Results;
-using PreganaPOS.Application.Goods.Dtos;
+using PreganaPOS.Application.Features.Goods.Dtos;
 
-namespace PreganaPOS.Application.Goods.Queries
+namespace PreganaPOS.Application.Features.Goods.Queries
 {
 
     #region I- Query Goods Items
@@ -42,12 +42,13 @@ namespace PreganaPOS.Application.Goods.Queries
             ArgumentException.ThrowIfNullOrEmpty(query?.ToString(), nameof(query));
 
             var goods = await _goodsRepository.GetAllAsync(cancellationToken);
+
             var result = goods
             .Select(g => new GoodsDto(
                 g.Id.Value,
                 g.Name,
                 g.Price.Amount,
-                g.Category,
+                g.CategoryId,
                 g.Quantity,
                 g.Cost,
                 g.Type,

@@ -1,0 +1,33 @@
+
+Dans cette architecture, une requête suit généralement le chemin :
+API → Application → Infrastructure → base de données, puis la réponse remonte en sens inverse.
+
+
+a) GET : lire les goods
+====================
+
+Par exemple, pour récupérer tous les goods : GET /api/goods
+
+1.	API — GoodsController.GetAll reçoit l’appel HTTP.
+2.	Application — GoodsService.GetAllGoodsAsync demande les données au dépôt.
+3.	Infrastructure — GoodsRepository.GetAllAsync interroge la base via Entity Framework.
+4.	Le contrôleur convertit les entités reçues en GoodsDto, puis renvoie une réponse 200 OK avec du JSON.
+
+Pour un seul élément, l’URL est GET /api/goods/{id}. Le contrôleur valide l’ID, le service demande l’élément au dépôt et renvoie 404 Not Found s’il n’existe pas.
+
+b) POST : créer un goods
+=========================
+
+L’appel prend cette forme :
+
+POST /api/goods
+Content-Type: application/json
+
+Avec le corps JSON contenant les champs de CreateGoodsRequest.
+1.	API — GoodsController.Create reçoit et lie le JSON à CreateGoodsRequest.
+2.	Mapping API — request.ToEntity() construit l’entité du domaine et applique ses règles de création.
+3.	Application — GoodsService.CreateGoodsAsync transmet l’entité au dépôt dans une unité de travail.
+4.	Infrastructure — GoodsRepository.AddAsync ajoute l’entité au contexte Entity Framework; l’unité de travail sauvegarde les changements et valide la transaction.
+5.	Le contrôleur convertit l’entité en GoodsDto et renvoie 201 Created.
+
+Dans votre code actuel, le contrôleur appelle directement GoodsService — il ne passe pas par CreateGoodsCommand, même si cette commande existe dans l’Application. La requête HTTP, l’entité métier et le DTO ont des rôles distincts : la requête décrit l’entrée de l’API, l’entité porte les règles métier, le DTO décrit les données renvoyées.

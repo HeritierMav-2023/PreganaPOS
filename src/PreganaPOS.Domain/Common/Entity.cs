@@ -15,11 +15,6 @@ namespace PreganaPOS.Domain.Common
 
         protected Entity(TId id)
         {
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
-
             Id = id;
         }
 

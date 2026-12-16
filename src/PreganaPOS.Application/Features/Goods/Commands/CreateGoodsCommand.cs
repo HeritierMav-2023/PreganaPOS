@@ -5,7 +5,7 @@ using GoodsAggregate = PreganaPOS.Domain.Entities.Goods.Goods;
 using ApplicationUnitOfWork = PreganaPOS.Application.Common.Interfaces.IUnitOfWork;
 
 
-namespace PreganaPOS.Application.Goods.Commands
+namespace PreganaPOS.Application.Features.Goods.Commands
 {
     #region I- Command CreateGoods
 
@@ -15,12 +15,12 @@ namespace PreganaPOS.Application.Goods.Commands
     public sealed record CreateGoodsCommand(
         string Name,
         decimal Price,
-        string Category,
-        double Quantity,
-        double Cost,
+        int CategoryId,
+        int Quantity,
+        decimal Cost,
         string Type,
         string Barcode,
-        double Earned,
+        decimal Earned,
         string Datex,
         string Datee
         ): ICommand<Guid>;
@@ -75,7 +75,7 @@ namespace PreganaPOS.Application.Goods.Commands
             var goods = GoodsAggregate.Create(
                 command.Name,
                 command.Price,
-                command.Category,
+                command.CategoryId,
                 command.Quantity,
                 command.Cost,
                 command.Type,
