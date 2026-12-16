@@ -9,6 +9,7 @@
     <Project Path="src/PreganaPOS.Domain/PreganaPOS.Domain.csproj" />
     <Project Path="src/PreganaPOS.Infrastructure/PreganaPOS.Infrastructure.csproj" />
   </Folder>
+  <Project Path="PreganaPOS.Desktop/PreganaPOS.Desktop.csproj" />
   <Folder Name="/Éléments de solution/">
     <File Path="Explication.txt" />
     <File Path="Script.txt" />
