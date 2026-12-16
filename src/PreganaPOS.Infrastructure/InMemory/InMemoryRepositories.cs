@@ -1,46 +1,75 @@
 using PreganaPOS.Application.Abstractions;
 using PreganaPOS.Domain.Entities;
+using PreganaPOS.Domain.Entities.Categories;
+using PreganaPOS.Domain.Entities.Customers;
+using PreganaPOS.Domain.Entities.Expenses;
+using PreganaPOS.Domain.Entities.Purchases;
+using PreganaPOS.Domain.Entities.Sales;
 
 namespace PreganaPOS.Infrastructure.InMemory;
 
 /// <summary>
 /// Classe en Memoire 
 /// </summary>
-public sealed class InMemoryProductRepository : IProductRepository
-{
-    #region Propriétes
-  
-    private readonly List<Product> products = [];
-    private int nextId = 1;
+//public sealed class InMemoryProductRepository : IProductRepository
+//{
+//    #region Propriétes
 
-    #endregion
+//    private readonly List<Product> products = [];
+//    private int nextId = 1;
 
-    #region Methodes Public
-   
-    public int NextId() => nextId++;
-    public Product? GetById(int id) => products.FirstOrDefault(product => product.Id == id);
-    public Product? GetByCode(string code) => products.FirstOrDefault(product => string.Equals(product.Code, code, StringComparison.OrdinalIgnoreCase));
-    public IReadOnlyCollection<Product> Search(string? name, string? code, int? categoryId, bool includeInactive) => products
-        .Where(product => includeInactive || product.IsActive)
-        .Where(product => string.IsNullOrWhiteSpace(name) || product.Name.Contains(name, StringComparison.OrdinalIgnoreCase))
-        .Where(product => string.IsNullOrWhiteSpace(code) || product.Code.Contains(code, StringComparison.OrdinalIgnoreCase))
-        .Where(product => !categoryId.HasValue || product.CategoryId == categoryId.Value)
-        .OrderBy(product => product.Name)
-        .ToArray();
-    public void Add(Product product) => products.Add(product);
-    public void Update(Product product) { }
+//    #endregion
 
-    #endregion
-}
+//    #region Methodes Public
+
+//    public int NextId() => nextId++;
+//    public Product? GetById(int id) => products.FirstOrDefault(product => product.Id == id);
+//    public Product? GetByCode(string code) => products.FirstOrDefault(product => string.Equals(product.Code, code, StringComparison.OrdinalIgnoreCase));
+//    public IReadOnlyCollection<Product> Search(string? name, string? code, int? categoryId, bool includeInactive) => products
+//        .Where(product => includeInactive || product.IsActive)
+//        .Where(product => string.IsNullOrWhiteSpace(name) || product.Name.Contains(name, StringComparison.OrdinalIgnoreCase))
+//        .Where(product => string.IsNullOrWhiteSpace(code) || product.Code.Contains(code, StringComparison.OrdinalIgnoreCase))
+//        .Where(product => !categoryId.HasValue || product.CategoryId == categoryId.Value)
+//        .OrderBy(product => product.Name)
+//        .ToArray();
+//    public void Add(Product product) => products.Add(product);
+//    public void Update(Product product) { }
+
+//    #endregion
+//}
 
 #region InMemory Category 
 
 public sealed class InMemoryCategoryRepository : ICategoryRepository
 {
+    
     private readonly List<Category> categories = [];
-    public Category? GetById(int id) => categories.FirstOrDefault(category => category.Id == id);
-    public IReadOnlyCollection<Category> GetAll() => categories.AsReadOnly();
-    public void Add(Category category) => categories.Add(category);
+    public Task AddAsync(Category category, CancellationToken cancellationToken = default)
+    {
+        categories.Add(category);
+        return Task.CompletedTask;
+    }
+
+    public  async Task<IReadOnlyCollection<Category>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return categories.AsReadOnly();
+    }
+
+    public async Task<Category?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return categories.FirstOrDefault(category => category.Id == id);
+    }
+
+    public async Task<Category?> GetByNameAsync(string name, CancellationToken cancellationToken = default)
+    {
+        return categories.FirstOrDefault(category => string.Equals(category.Name, name, StringComparison.OrdinalIgnoreCase));
+    }
+
+    public void Update(Category category)
+    {
+        categories.RemoveAll(c => c.Id == category.Id);
+        categories.Add(category);
+    }
 }
 
 #endregion
