@@ -1,10 +1,6 @@
 ﻿using PreganaPOS.Application.Abstractions;
 using PreganaPOS.Domain.Entities.Categories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace PreganaPOS.Application.Features.Categories
 {
@@ -46,37 +42,37 @@ namespace PreganaPOS.Application.Features.Categories
         }
 
         //3- Method create category
-        public async Task<int> CreateAsync(
-        CreateCategoryCommand command,
-        CancellationToken cancellationToken = default)
-        {
-            ArgumentNullException.ThrowIfNull(command);
+        //public async Task<int> CreateAsync(
+        //CreateCategoryCommand command,
+        //CancellationToken cancellationToken = default)
+        //{
+        //    ArgumentNullException.ThrowIfNull(command);
 
-            // existing category check
-            var existingCategory = await categoryRepository.GetByNameAsync(
-                command.Name,
-                cancellationToken);
+        //    // existing category check
+        //    var existingCategory = await categoryRepository.GetByNameAsync(
+        //        command.Name,
+        //        cancellationToken);
 
-            if (existingCategory is not null)
-            {
-                throw new InvalidOperationException(
-                "Une catégorie portant ce nom existe déjà.");
-            }
+        //    if (existingCategory is not null)
+        //    {
+        //        throw new InvalidOperationException(
+        //        "Une catégorie portant ce nom existe déjà.");
+        //    }
 
-            // Create a new category
-            var category = Category.Create(
-                command.Name,
-                command.Description);
+        //    // Create a new category
+        //    var category = Category.Create(
+        //        command.Name,
+        //        command.Description);
 
-            // Save the category to the database
-            await unitOfWork.ExecuteAsync(async token =>
-            {
-                await categoryRepository.AddAsync(category, token);
-            }, cancellationToken);
+        //    // Save the category to the database
+        //    await unitOfWork.ExecuteAsync(async token =>
+        //    {
+        //        await categoryRepository.AddAsync(category, token);
+        //    }, cancellationToken);
 
-            // Return the ID of the newly created category
-            return category.Id;
-        }
+        //    // Return the ID of the newly created category
+        //    return category.Id;
+        //}
 
         //4- Method update category
         public async Task UpdateAsync(
