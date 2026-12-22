@@ -12,4 +12,10 @@
     <ProjectReference Include="..\src\PreganaPOS.Application\PreganaPOS.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Resource Include="Resources\**\*.png" />
+    <Resource Include="Resources\**\*.jpg" />
+    <Resource Include="Resources\**\*.gif" />
+  </ItemGroup>
+
 </Project>

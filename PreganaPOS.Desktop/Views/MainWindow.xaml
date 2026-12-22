@@ -57,6 +57,7 @@
             <!--StackPanel2  Todo Une commande a mettre dessus -->
             <StackPanel Name="Panel_Top"  Grid.Column="1" Grid.Row="0"  Orientation="Horizontal" FlowDirection="LeftToRight">
                 <Button
+                    Click="Button_Settings"
                     Height="50" Margin="0,0,0,-0.4" VerticalAlignment="Top">
                     <Button.Background>
                         <ImageBrush ImageSource="/Resources/pic/settings.jpg"/>

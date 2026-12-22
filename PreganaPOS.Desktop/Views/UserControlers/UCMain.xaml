@@ -4,12 +4,139 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:PreganaPOS.Desktop.Views.UserControlers"
+             xmlns:vm="clr-namespace:PreganaPOS.Desktop.ViewModels"
              mc:Ignorable="d" 
              d:DesignHeight="768" d:DesignWidth="1024">
-    <Grid>
+    <Grid Background="#F3F6FB">
+        <Grid.Resources>
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid Margin="28,24">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Margin="12,4,12,22">
+                            <TextBlock Text="ESPACE DE GESTION"
+                                       Foreground="#2563EB"
+                                       FontSize="12"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Left"
+                                       TextAlignment="Left"
+                                       Margin="0,0,0,8" />
+                            <TextBlock Text="Bienvenue sur PreganaPOS"
+                                       Foreground="#172033"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Left"
+                                       TextAlignment="Left" />
+                            <TextBlock Text="Choisissez un module pour commencer."
+                                       Foreground="#64748B"
+                                       FontSize="15"
+                                       HorizontalAlignment="Left"
+                                       TextAlignment="Left"
+                                       Margin="0,6,0,0" />
+                        </StackPanel>
+                        <ItemsControl Grid.Row="1" ItemsSource="{Binding Modules}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="3" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Margin="10"
+                                            Height="176"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="0"
+                                            IsEnabled="{Binding IsAvailable}"
+                                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                            CommandParameter="{Binding}">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="CardBorder"
+                                                        Background="White"
+                                                        BorderBrush="#E2E8F0"
+                                                        BorderThickness="1"
+                                                        CornerRadius="14"
+                                                        Padding="20">
+                                                    <Grid>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="*" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock Text="MODULE"
+                                                                   Foreground="#94A3B8"
+                                                                   FontSize="11"
+                                                                   FontWeight="Bold"
+                                                                   HorizontalAlignment="Left"
+                                                                   TextAlignment="Left" />
+                                                        <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                            <TextBlock Text="{Binding Title}"
+                                                                       Foreground="#172033"
+                                                                       FontSize="21"
+                                                                       FontWeight="Bold"
+                                                                       HorizontalAlignment="Left"
+                                                                       TextAlignment="Left"
+                                                                       TextWrapping="Wrap" />
+                                                            <TextBlock Text="{Binding Description}"
+                                                                       Foreground="#64748B"
+                                                                       FontSize="13"
+                                                                       HorizontalAlignment="Left"
+                                                                       TextAlignment="Left"
+                                                                       TextWrapping="Wrap"
+                                                                       Margin="0,7,0,0" />
+                                                        </StackPanel>
+                                                        <TextBlock x:Name="StatusLabel"
+                                                                   Grid.Row="2"
+                                                                   Text="{Binding StatusText}"
+                                                                   Foreground="#94A3B8"
+                                                                   FontSize="12"
+                                                                   FontWeight="SemiBold"
+                                                                   HorizontalAlignment="Left"
+                                                                   TextAlignment="Left" />
+                                                    </Grid>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="CardBorder" Property="BorderBrush" Value="#3B82F6" />
+                                                        <Setter TargetName="CardBorder" Property="BorderThickness" Value="2" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="True">
+                                                        <Setter TargetName="StatusLabel" Property="Foreground" Value="#16A34A" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </ScrollViewer>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:PointOfSaleViewModel}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Button Content="Retour au tableau de bord"
+                            Command="{Binding NavigateBackCommand}"
+                            HorizontalAlignment="Left"
+                            Margin="12" />
+                    <Viewbox Grid.Row="1" Stretch="Uniform">
+                        <local:UCPosShop />
+                    </Viewbox>
+                </Grid>
+            </DataTemplate>
+        </Grid.Resources>
         <!--StackPanel 1-->
         <StackPanel  
             Name="Main_panel" 
+            Visibility="Collapsed"
             Orientation="Horizontal"
             HorizontalAlignment="Center"  
             VerticalAlignment="Top"
@@ -34,7 +161,7 @@
                             FontStyle="Normal"
                             FontWeight="Bold"
                             DockPanel.Dock="Top"
-                            Click="Button_Click" Background="White">
+                            Background="White">
 
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
@@ -75,9 +202,8 @@
                             FontSize="32"
                             FontStyle="Normal"
                             FontWeight="Bold"
-                            DockPanel.Dock="Top"
-                        Click="Button_Click_2"
-                           >
+                            DockPanel.Dock="Top">
+
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Grid>
@@ -170,9 +296,8 @@
                             FontSize="32"
                             FontStyle="Normal"
                             FontWeight="Bold"
-                            DockPanel.Dock="Top"
-                        Click="Button_Click_1"
-                           >
+                            DockPanel.Dock="Top">
+
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Grid>
@@ -209,10 +334,8 @@
                             FontSize="32"
                             FontStyle="Normal"
                             FontWeight="Bold"
-                            DockPanel.Dock="Top"
-                        Click="Button_Click_4"
-                        
-                           >
+                            DockPanel.Dock="Top">
+
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Grid>
@@ -249,9 +372,8 @@
                             FontSize="32"
                             FontStyle="Normal"
                             FontWeight="Bold"
-                            DockPanel.Dock="Top"
-                        Click="Button_Click_6"
-                           >
+                            DockPanel.Dock="Top">
+
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Grid>
@@ -307,9 +429,8 @@
                             FontSize="32"
                             FontStyle="Normal"
                             FontWeight="Bold"
-                            DockPanel.Dock="Top"
-                        Click="Button_Click_5"  
-                           >
+                            DockPanel.Dock="Top">
+
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Grid>
@@ -347,8 +468,8 @@
                             FontSize="32"
                             FontStyle="Normal"
                             FontWeight="Bold"
-                            DockPanel.Dock="Top" Click="Button_Click_3"
-                           >
+                            DockPanel.Dock="Top">
+
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Grid>
@@ -426,6 +547,9 @@
                             DockPanel.Dock="Top"
                            />
             </DockPanel>
-        </StackPanel>  
+        </StackPanel>
+        <ContentControl Content="{Binding CurrentViewModel}"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
     </Grid>
 </UserControl>

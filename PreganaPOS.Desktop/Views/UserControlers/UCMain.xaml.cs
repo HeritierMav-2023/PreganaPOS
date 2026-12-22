@@ -1,28 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using PreganaPOS.Desktop.ViewModels;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace PreganaPOS.Desktop.Views.UserControlers
+namespace PreganaPOS.Desktop.Views.UserControlers;
+
+public partial class UCMain : UserControl
 {
-    /// <summary>
-    /// Logique d'interaction pour UCMain.xaml
-    /// </summary>
-    public partial class UCMain : UserControl
+    public UCMain()
     {
-        public UCMain()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        DataContext = new UCMainViewModel();
     }
 }
