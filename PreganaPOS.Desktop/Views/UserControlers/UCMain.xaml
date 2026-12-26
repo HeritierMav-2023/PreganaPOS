@@ -1,0 +1,555 @@
+﻿<UserControl x:Class="PreganaPOS.Desktop.Views.UserControlers.UCMain"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PreganaPOS.Desktop.Views.UserControlers"
+             xmlns:vm="clr-namespace:PreganaPOS.Desktop.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="768" d:DesignWidth="1024">
+    <Grid Background="#F3F6FB">
+        <Grid.Resources>
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid Margin="28,24">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Margin="12,4,12,22">
+                            <TextBlock Text="ESPACE DE GESTION"
+                                       Foreground="#2563EB"
+                                       FontSize="12"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Left"
+                                       TextAlignment="Left"
+                                       Margin="0,0,0,8" />
+                            <TextBlock Text="Bienvenue sur PreganaPOS"
+                                       Foreground="#172033"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Left"
+                                       TextAlignment="Left" />
+                            <TextBlock Text="Choisissez un module pour commencer."
+                                       Foreground="#64748B"
+                                       FontSize="15"
+                                       HorizontalAlignment="Left"
+                                       TextAlignment="Left"
+                                       Margin="0,6,0,0" />
+                        </StackPanel>
+                        <ItemsControl Grid.Row="1" ItemsSource="{Binding Modules}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="3" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Margin="10"
+                                            Height="176"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="0"
+                                            IsEnabled="{Binding IsAvailable}"
+                                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                            CommandParameter="{Binding}">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="CardBorder"
+                                                        Background="White"
+                                                        BorderBrush="#E2E8F0"
+                                                        BorderThickness="1"
+                                                        CornerRadius="14"
+                                                        Padding="20">
+                                                    <Grid>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="*" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock Text="MODULE"
+                                                                   Foreground="#94A3B8"
+                                                                   FontSize="11"
+                                                                   FontWeight="Bold"
+                                                                   HorizontalAlignment="Left"
+                                                                   TextAlignment="Left" />
+                                                        <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                            <TextBlock Text="{Binding Title}"
+                                                                       Foreground="#172033"
+                                                                       FontSize="21"
+                                                                       FontWeight="Bold"
+                                                                       HorizontalAlignment="Left"
+                                                                       TextAlignment="Left"
+                                                                       TextWrapping="Wrap" />
+                                                            <TextBlock Text="{Binding Description}"
+                                                                       Foreground="#64748B"
+                                                                       FontSize="13"
+                                                                       HorizontalAlignment="Left"
+                                                                       TextAlignment="Left"
+                                                                       TextWrapping="Wrap"
+                                                                       Margin="0,7,0,0" />
+                                                        </StackPanel>
+                                                        <TextBlock x:Name="StatusLabel"
+                                                                   Grid.Row="2"
+                                                                   Text="{Binding StatusText}"
+                                                                   Foreground="#94A3B8"
+                                                                   FontSize="12"
+                                                                   FontWeight="SemiBold"
+                                                                   HorizontalAlignment="Left"
+                                                                   TextAlignment="Left" />
+                                                    </Grid>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="CardBorder" Property="BorderBrush" Value="#3B82F6" />
+                                                        <Setter TargetName="CardBorder" Property="BorderThickness" Value="2" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="True">
+                                                        <Setter TargetName="StatusLabel" Property="Foreground" Value="#16A34A" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </ScrollViewer>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:PointOfSaleViewModel}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Button Content="Retour au tableau de bord"
+                            Command="{Binding NavigateBackCommand}"
+                            HorizontalAlignment="Left"
+                            Margin="12" />
+                    <Viewbox Grid.Row="1" Stretch="Uniform">
+                        <local:UCPosShop />
+                    </Viewbox>
+                </Grid>
+            </DataTemplate>
+        </Grid.Resources>
+        <!--StackPanel 1-->
+        <StackPanel  
+            Name="Main_panel" 
+            Visibility="Collapsed"
+            Orientation="Horizontal"
+            HorizontalAlignment="Center"  
+            VerticalAlignment="Top"
+            Width="{Binding ActualWidth, 
+            RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBoxItem}}}" 
+            FlowDirection="RightToLeft">
+
+            <!--DockPanel 1-->
+            <DockPanel
+                Margin="10" 
+                Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBoxItem}}}" 
+                FlowDirection="LeftToRight">
+
+                <!--Button 1-->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                            Content="Écran de vente"
+                            FontSize="32"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top"
+                            Background="White">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Ellipse Stroke="Black" 
+                                         StrokeThickness="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <RadialGradientBrush.Transform>
+                                                <TransformGroup>
+                                                    <ScaleTransform ScaleY="0.9"/>
+                                                </TransformGroup>
+                                            </RadialGradientBrush.Transform>
+                                            <GradientStop Color="GhostWhite" Offset="0"/>
+                                            <GradientStop Color="White" Offset="0.5"/>
+                                            <GradientStop Color="GhostWhite" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+
+                                <!--ContentPresenter-->
+                                <ContentPresenter  
+                                    HorizontalAlignment="Center" 
+                                    VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!--Button 2-->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                            Background="White"
+                            Content="Direction des ventes"
+                            FontSize="32"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Ellipse Stroke="Black"
+                                        StrokeThickness="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <RadialGradientBrush.Transform>
+                                                <TransformGroup>
+                                                    <ScaleTransform ScaleY="0.9"/>
+                                                </TransformGroup>
+                                            </RadialGradientBrush.Transform>
+                                            <GradientStop Color="GhostWhite" Offset="0"/>
+                                            <GradientStop Color="White" Offset="0.5"/>
+                                            <GradientStop Color="GhostWhite" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!--Button 3-->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                            Background="White"
+                            Content="Matériaux endommagés"
+                            FontSize="32"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top"
+                           >
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Ellipse Stroke="Black"
+                         StrokeThickness="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <RadialGradientBrush.Transform>
+                                                <TransformGroup>
+                                                    <ScaleTransform ScaleY="0.9"/>
+                                                </TransformGroup>
+                                            </RadialGradientBrush.Transform>
+                                            <GradientStop Color="GhostWhite" Offset="0"/>
+                                            <GradientStop Color="White" Offset="0.5"/>
+                                            <GradientStop Color="GhostWhite" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                
+                <!--Button 4-->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                            Background="White"
+                            Content="Gratuit"
+                            FontSize="18"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top"
+                           />
+            </DockPanel>
+            
+            <!--DockPanel-->
+            <DockPanel  Margin="10" 
+                                Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBoxItem}}}" 
+                                FlowDirection="LeftToRight">
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                            Background="White"
+                            Content="Gestion des stocks"
+                            FontSize="32"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Ellipse Stroke="Black"
+                         StrokeThickness="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <RadialGradientBrush.Transform>
+                                                <TransformGroup>
+                                                    <ScaleTransform ScaleY="0.9"/>
+                                                </TransformGroup>
+                                            </RadialGradientBrush.Transform>
+                                            <GradientStop Color="GhostWhite" Offset="0"/>
+                                            <GradientStop Color="White" Offset="0.5"/>
+                                            <GradientStop Color="GhostWhite" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                
+                <!--Button -->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                          Background="White"
+                            Content="Ventes "
+                            FontSize="32"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Ellipse Stroke="Black"
+                         StrokeThickness="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <RadialGradientBrush.Transform>
+                                                <TransformGroup>
+                                                    <ScaleTransform ScaleY="0.9"/>
+                                                </TransformGroup>
+                                            </RadialGradientBrush.Transform>
+                                            <GradientStop Color="GhostWhite" Offset="0"/>
+                                            <GradientStop Color="White" Offset="0.5"/>
+                                            <GradientStop Color="GhostWhite" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                
+                <!--Button-->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                            Background="White"
+                            Content="Gestion des dépenses"
+                            FontSize="32"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Ellipse Stroke="Black"
+                         StrokeThickness="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <RadialGradientBrush.Transform>
+                                                <TransformGroup>
+                                                    <ScaleTransform ScaleY="0.9"/>
+                                                </TransformGroup>
+                                            </RadialGradientBrush.Transform>
+                                            <GradientStop Color="GhostWhite" Offset="0"/>
+                                            <GradientStop Color="White" Offset="0.5"/>
+                                            <GradientStop Color="GhostWhite" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                
+                <!--Button-->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                           Background="White"
+                            Content="Gratuit"
+                            FontSize="18"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top"
+                           />
+            </DockPanel>
+            
+            <!--DockPanel-->
+            <DockPanel  Margin="10" 
+                                Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBoxItem}}}" 
+                                FlowDirection="LeftToRight">
+                <!--Button-->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                           Background="White"
+                            Content="Gestion des achats"
+                            FontSize="32"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Ellipse Stroke="Black"
+                                        StrokeThickness="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <RadialGradientBrush.Transform>
+                                                <TransformGroup>
+                                                    <ScaleTransform ScaleY="0.9"/>
+                                                </TransformGroup>
+                                            </RadialGradientBrush.Transform>
+                                            <GradientStop Color="GhostWhite" Offset="0"/>
+                                            <GradientStop Color="White" Offset="0.5"/>
+                                            <GradientStop Color="GhostWhite" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                    
+                </Button>
+                
+                <!--Button -->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                           Background="White"
+                            Content="Retours"
+                            FontSize="32"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Ellipse Stroke="Black"
+                         StrokeThickness="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <RadialGradientBrush.Transform>
+                                                <TransformGroup>
+                                                    <ScaleTransform ScaleY="0.9"/>
+                                                </TransformGroup>
+                                            </RadialGradientBrush.Transform>
+                                            <GradientStop Color="GhostWhite" Offset="0"/>
+                                            <GradientStop Color="White" Offset="0.5"/>
+                                            <GradientStop Color="GhostWhite" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                
+                <!--Button-->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                            Background="White"
+                            Content="Clients et échéances"
+                            FontSize="18"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top"
+                           >
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Ellipse Stroke="Black"
+                         StrokeThickness="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <RadialGradientBrush.Transform>
+                                                <TransformGroup>
+                                                    <ScaleTransform ScaleY="0.9"/>
+                                                </TransformGroup>
+                                            </RadialGradientBrush.Transform>
+                                            <GradientStop Color="GhostWhite" Offset="0"/>
+                                            <GradientStop Color="White" Offset="0.5"/>
+                                            <GradientStop Color="GhostWhite" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                
+                <!--Button-->
+                <Button Width="220"
+                            Height="220"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="10,25,10,25"
+                           Background="White"
+                            Content="Gratuit"
+                            FontSize="18"
+                            FontStyle="Normal"
+                            FontWeight="Bold"
+                            DockPanel.Dock="Top"
+                           />
+            </DockPanel>
+        </StackPanel>
+        <ContentControl Content="{Binding CurrentViewModel}"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
+    </Grid>
+</UserControl>
