@@ -1,0 +1,93 @@
+# .github/workflows/ci-cd.yml
+name: CI/CD Pipeline – PreganaPOS
+
+on:
+  push:
+    branches: [ "main","master", "develop"  ]
+  pull_request:
+    branches: [ "main","master", "develop" ]
+   workflow_dispatch:        # déclenchement manuel possible
+env:
+  DOTNET_VERSION: '9.0.x'   # correspond au global.json (9.0.100)[reference:5]
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+# ------------------------------------------------------------
+# 1. BUILD + TESTS (toutes les branches)
+# ------------------------------------------------------------
+  build-and-test:
+    runs-on: ubuntu-latest  # For a list of available runner types, refer to
+                             # https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on
+    steps:
+    - name: Checkout du code
+      uses: actions/checkout@v4
+      
+    - name: Setup .NET ${{ env.DOTNET_VERSION }}
+        uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ env.DOTNET_VERSION }}
+        cache: true          # active le cache NuGet automatiquement
+    
+    - name: Restaurer les dépendances
+        run: dotnet restore
+
+      - name: Compiler la solution (Release)
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Exécuter les tests unitaires
+        run: dotnet test --no-build --configuration Release --collect:"XPlat Code Coverage" --results-directory ./TestResults
+
+    # (Optionnel) Vérifier le formatage du code
+      # - name: Vérifier le formatage
+      #   run: dotnet format --verify-no-changes --no-restore
+
+      - name: Publier les résultats de tests (artefacts)
+        if: always()            # même en cas d'échec, on garde les logs de test
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: ./TestResults
+          retention-days: 7
+
+ # ------------------------------------------------------------
+ # 2. PUBLICATION (uniquement sur main/master, après succès des tests)
+ # ------------------------------------------------------------
+publish:
+  needs: build-and-test
+  runs-on: ubuntu-latest
+  if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+  teps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET ${{ env.DOTNET_VERSION }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+
+      - name: Publier l’API (Release)
+        run: dotnet publish PreganaPOS.API/PreganaPOS.API.csproj --configuration Release --output ./publish
+
+      - name: Upload de l’artefact de publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: preganapos-api
+          path: ./publish
+          retention-days: 14
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+   
